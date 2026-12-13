@@ -46,7 +46,10 @@ const isVIPSpeaker = (s) => Boolean(
   )
 );
 
+const REGISTRATION_OPEN_DATE = new Date("2026-12-16T00:00:00");
+
 const Home = () => {
+  const isRegOpen = new Date() >= REGISTRATION_OPEN_DATE;
   const [currentSlide, setCurrentSlide] = useState(0);
   const [countdown, setCountdown] = useState({
     days: 0,
@@ -305,6 +308,13 @@ const Home = () => {
       {/* Marquee Section */}
       <div className="marquee-section">
         <div className="marquee-text">
+          <Link to="/registration" className="marquee-reg-link">
+            <span className="marquee-reg-badge">NEW</span>
+            {isRegOpen
+              ? "Author Registration is Now Open (Started 16-12-2026) — Register Now →"
+              : "Author Registration will open on 16-12-2026 (Begins 16th Dec 2026) — Click for Details →"}
+          </Link>
+          <span className="marquee-sep">&nbsp;&nbsp;||&nbsp;&nbsp;</span>
           Conference Record Number: 71015 &nbsp;&nbsp;||&nbsp;&nbsp; Accepted
           papers will be submitted for inclusion into IEEE Xplore subject to
           meeting IEEE Xplore's scope and quality requirements
@@ -1016,6 +1026,9 @@ const Home = () => {
               <div className="home-block-title-group">
                 {/* <span className="home-block-pill fees-pill">Fees</span> */}
                 <h3 className="home-block-title">Registration Fees</h3>
+                <span className={`home-reg-status-pill ${isRegOpen ? "open" : "upcoming"}`}>
+                  {isRegOpen ? "Registration Open Now" : "Author Registration Opens: 16-12-2026"}
+                </span>
               </div>
               <Link to="/registration" className="home-block-link">
                 Full Guidelines <FaArrowRight />

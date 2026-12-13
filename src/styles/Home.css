@@ -138,14 +138,52 @@
 }
 
 .marquee-text {
-  font-size: 1.25rem;
+  font-size: 1.15rem;
   color: #991b1b;
   font-weight: bold;
-  height: 30px;
-  line-height: 30px;
+  height: 32px;
+  line-height: 32px;
   white-space: nowrap;
-  display: inline-block;
-  animation: marqueeOnce 18s linear infinite;
+  display: inline-flex;
+  align-items: center;
+  animation: marqueeOnce 26s linear infinite;
+}
+
+.marquee-section:hover .marquee-text {
+  animation-play-state: paused;
+}
+
+.marquee-reg-link {
+  color: #0f2b6b;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  transition: color 0.2s ease;
+}
+
+.marquee-reg-link:hover {
+  color: #0284c7;
+  text-decoration: underline;
+}
+
+.marquee-reg-badge {
+  background: linear-gradient(135deg, #dc2626, #ea580c);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  line-height: 1.4;
+  text-transform: uppercase;
+  animation: blink 1.2s infinite;
+}
+
+.marquee-sep {
+  color: #94a3b8;
+  font-weight: 700;
 }
 
 @keyframes marqueeOnce {
@@ -156,9 +194,9 @@
 @media screen and (max-width: 768px) {
   .marquee-text {
     font-size: 0.95rem;
-    height: 25px;
-    line-height: 25px;
-    animation-duration: 14s;
+    height: 28px;
+    line-height: 28px;
+    animation-duration: 18s;
   }
 }
 
@@ -2006,6 +2044,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
   margin-bottom: 24px;
   padding-bottom: 16px;
   border-bottom: 1.5px solid #f1f5f9;
@@ -2015,6 +2055,30 @@
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-wrap: wrap;
+}
+
+.home-reg-status-pill {
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.3px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.home-reg-status-pill.upcoming {
+  background: #fef3c7;
+  color: #b45309;
+  border: 1px solid #fcd34d;
+}
+
+.home-reg-status-pill.open {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
 }
 
 .home-block-pill {
