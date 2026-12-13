@@ -3,7 +3,7 @@ import '../styles/Registration.css';
 import {
   FaRocket, FaBell, FaUserCheck, FaStar,
   FaCalendarAlt, FaFireAlt, FaExclamationTriangle,
-  FaClock, FaCalendarCheck, FaExternalLinkAlt
+  FaClock, FaCalendarCheck, FaExternalLinkAlt, FaFileAlt
 } from 'react-icons/fa';
 
 const guidelines = [
@@ -153,7 +153,7 @@ const ClockDial = ({ value, label, total, color, bgTrack }) => {
 const GOOGLE_CAL_URL =
   "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
   encodeURIComponent("SCOPES 2027: Author Registration & Camera-Ready Submission Opens") +
-  "&dates=20261130T033000Z/20261130T183000Z" +
+  "&dates=20261216T033000Z/20261216T183000Z" +
   "&details=" +
   encodeURIComponent("Author Registration and Camera-Ready Paper Submission officially opens for IEEE SCOPES 2027 Conference at Centurion University of Technology and Management, Paralakhemundi, Odisha.") +
   "&location=" +
@@ -272,7 +272,7 @@ const Registration = () => {
             <div className="reg-countdown-footer">
               <div className="reg-countdown-notice">
                 <FaClock className="reg-cd-notice-icon" />
-                <span>Registration guidelines, fee details, and payment links will be unlocked automatically on December 16th, 2026.</span>
+                <span>Registration guidelines, fee details, registration form, and payment links will be unlocked automatically on December 16th, 2026.</span>
               </div>
               <a
                 href={GOOGLE_CAL_URL}
@@ -440,6 +440,29 @@ const Registration = () => {
                   </a>
                 </div>
 
+              </div>
+
+              {/* Author Registration Form Callout */}
+              <div className="reg-author-form-box">
+                <div className="reg-author-form-info">
+                  <div className="reg-author-form-icon">
+                    <FaFileAlt />
+                  </div>
+                  <div>
+                    <h3 className="reg-author-form-title">Author Registration Form</h3>
+                    <p className="reg-author-form-desc">
+                      After completing your registration fee payment, please fill out the official Author Registration Form to submit your paper and payment details.
+                    </p>
+                  </div>
+                </div>
+                <a
+                  href="https://forms.gle/vsM1FsXgkikfcsAY8"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="reg-author-form-btn"
+                >
+                  Author Registration Form <FaExternalLinkAlt style={{ fontSize: '12px' }} />
+                </a>
               </div>
 
               {/* Shared Contact Below Both Cards */}

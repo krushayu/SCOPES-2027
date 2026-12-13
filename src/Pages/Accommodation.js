@@ -1,17 +1,105 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import '../styles/Accommodation.css';
+import {
+  FaHotel,
+  FaBed,
+  FaBus,
+  FaTrain,
+  FaClock,
+  FaMapMarkerAlt,
+  FaEnvelope,
+  FaPhone,
+  FaCompass,
+} from 'react-icons/fa';
+
+const upcomingIcons = [
+  { icon: <FaHotel />, label: 'Stay', accent: '#0284c7' },
+  { icon: <FaBed />, label: 'Rooms', accent: '#6366f1' },
+  { icon: <FaBus />, label: 'Shuttle', accent: '#0d9488' },
+  { icon: <FaTrain />, label: 'Transit', accent: '#f59e0b' },
+];
 
 const Accommodation = () => {
   return (
     <div className="accom-wrapper">
       <div className="accom-hero">
-        <h1 className="accom-hero-title">Accommodation & Transportation</h1>
-        {/* <p className="accom-hero-subtitle">SCOPES-2027 Conference</p> */}
+        <h1 className="accom-hero-title">Accommodation &amp; Transportation</h1>
       </div>
 
       <div className="accom-container">
-        <div className="accom-coming-soon">
-          <h2>To be Updated..</h2>
+        <div className="accom-tbu-card">
+          <div className="accom-tbu-badge">
+            <span className="accom-tbu-dot" />
+            <span>To Be Updated</span>
+          </div>
+
+          <div className="accom-tbu-scene" aria-hidden="true">
+            
+            
+
+            <div className="accom-tbu-emblem">
+              <div className="accom-tbu-ring" />
+              <div className="accom-tbu-icons">
+                <span className="accom-tbu-icon accom-tbu-icon-stay">
+                  <FaHotel />
+                </span>
+                <span className="accom-tbu-icon-sep">
+                  <FaClock />
+                </span>
+                <span className="accom-tbu-icon accom-tbu-icon-transit">
+                  <FaBus />
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <h2 className="accom-tbu-title">To Be Updated..</h2>
+          <p className="accom-tbu-desc">Stay, shuttle &amp; travel info coming soon.</p>
+
+          <div className="accom-tbu-icon-grid">
+            {upcomingIcons.map((item, idx) => (
+              <div
+                className="accom-tbu-icon-tile"
+                key={idx}
+                style={{ '--tbu-accent': item.accent }}
+              >
+                <div
+                  className="accom-tbu-tile-glyph"
+                  style={{
+                    color: item.accent,
+                    background: `${item.accent}14`,
+                  }}
+                >
+                  {item.icon}
+                </div>
+                <span className="accom-tbu-tile-label">{item.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="accom-tbu-bottom">
+            <div className="accom-tbu-pin">
+              <FaMapMarkerAlt className="accom-tbu-pin-icon" />
+              <span>CUTM, Paralakhemundi</span>
+            </div>
+
+            <div className="accom-tbu-actions">
+              <a
+                href="mailto:scopes2027@cutm.ac.in?subject=SCOPES-2027%20Accommodation%20%26%20Travel%20Query"
+                className="accom-tbu-btn accom-tbu-btn-secondary"
+                title="Email Query"
+              >
+                <FaEnvelope /> Email
+              </a>
+              <Link to="/places" className="accom-tbu-btn accom-tbu-btn-outline" title="Nearby Places">
+                <FaCompass /> Places
+              </Link>
+              <Link to="/contact" className="accom-tbu-btn accom-tbu-btn-primary" title="Contact Desk">
+                <FaPhone /> Contact
+              </Link>
+            </div>
+          </div>
         </div>
 
         {/* Accommodation Section */}
