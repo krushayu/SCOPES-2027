@@ -1031,7 +1031,7 @@ const Home = () => {
                 </span>
               </div>
               <Link to="/registration" className="home-block-link">
-                Full Guidelines <FaArrowRight />
+                Full Details <FaArrowRight />
               </Link>
             </div>
 
