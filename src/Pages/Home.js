@@ -50,6 +50,7 @@ const REGISTRATION_OPEN_DATE = new Date("2026-12-16T00:00:00");
 
 const Home = () => {
   const isRegOpen = new Date() >= REGISTRATION_OPEN_DATE;
+  const [marqueeTopOffset, setMarqueeTopOffset] = useState(null);
   const [currentSlide, setCurrentSlide] = useState(0);
   const [countdown, setCountdown] = useState({
     days: 0,
@@ -122,6 +123,37 @@ const Home = () => {
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    const updateMarqueeOffset = () => {
+      const navEl = document.querySelector(".navbar");
+      if (!navEl) {
+        setMarqueeTopOffset(null);
+        return;
+      }
+      const pos = window.getComputedStyle(navEl).position;
+      if (pos === "fixed") {
+        setMarqueeTopOffset(Math.ceil(navEl.getBoundingClientRect().height));
+      } else {
+        setMarqueeTopOffset(null);
+      }
+    };
+
+    updateMarqueeOffset();
+    window.addEventListener("resize", updateMarqueeOffset);
+
+    let observer;
+    const navEl = document.querySelector(".navbar");
+    if (navEl && typeof ResizeObserver !== "undefined") {
+      observer = new ResizeObserver(updateMarqueeOffset);
+      observer.observe(navEl);
+    }
+
+    return () => {
+      window.removeEventListener("resize", updateMarqueeOffset);
+      if (observer) observer.disconnect();
+    };
   }, []);
 
   const slides = [
@@ -306,18 +338,29 @@ const Home = () => {
   return (
     <div className="home-container">
       {/* Marquee Section */}
-      <div className="marquee-section">
+      <div
+        className="marquee-section"
+        style={
+          marqueeTopOffset !== null
+            ? { marginTop: `${marqueeTopOffset}px` }
+            : undefined
+        }
+      >
         <div className="marquee-text">
           <Link to="/registration" className="marquee-reg-link">
             <span className="marquee-reg-badge">NEW</span>
-            {isRegOpen
-              ? "Author Registration is Now Open (Started 16-12-2026) — Register Now →"
-              : "Author Registration will open on 16-12-2026 (Begins 16th Dec 2026) — Click for Details →"}
+            <span className="marquee-reg-text">
+              {isRegOpen
+                ? "Author Registration is Now Open (Started 16-12-2026) — Register Now →"
+                : "Author Registration will open on 16-12-2026 (Begins 16th Dec 2026) — Click for Details →"}
+            </span>
           </Link>
           <span className="marquee-sep">&nbsp;&nbsp;||&nbsp;&nbsp;</span>
-          Conference Record Number: 71015 &nbsp;&nbsp;||&nbsp;&nbsp; Accepted
-          papers will be submitted for inclusion into IEEE Xplore subject to
-          meeting IEEE Xplore's scope and quality requirements
+          <span className="marquee-info-span">
+            Conference Record Number: 71015 &nbsp;&nbsp;||&nbsp;&nbsp; Accepted
+            papers will be submitted for inclusion into IEEE Xplore subject to
+            meeting IEEE Xplore's scope and quality requirements
+          </span>
         </div>
       </div>
 

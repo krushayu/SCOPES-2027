@@ -288,7 +288,7 @@ const Navbar = () => {
             <p>Signal Processing, Communication, Power & Embedded Systems</p>
             <div className="mobile-date">
               <span className="date-icon">📅</span>
-              4th - 6st February 2027
+              4th - 6th February 2027
             </div>
             <div className="mobile-venue">
               <span className="venue-icon">📍</span>
@@ -391,20 +391,25 @@ const Navbar = () => {
           </ul>
           
           <div className="mobile-cta-section">
-            <button 
+            <a
+              href="/doc/Brochure.pdf"
+              download="SCOPES-2027-Brochure.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
               className="mobile-brochure-btn"
-              onClick={() => {setIsOpen(false); window.location.href='/doc/Brochure.pdf';}}
+              onClick={() => setIsOpen(false)}
             >
               <FaDownload className="mobile-btn-icon" />
-              Download Conference Brochure
-            </button>
-            <a 
-              href="#paper submit" 
+              <span>Download Conference Brochure</span>
+            </a>
+            <Link
+              to="/paper-submission"
               className="mobile-register-btn"
               onClick={() => setIsOpen(false)}
             >
-              Submit Paper
-            </a>
+              <FaFileAlt className="mobile-btn-icon" />
+              <span>Submit Paper</span>
+            </Link>
           </div>
           
           {/* <div className="mobile-footer">
