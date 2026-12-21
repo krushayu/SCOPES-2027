@@ -295,26 +295,26 @@ const Home = () => {
     {
       phase: "Phase 04",
       title: "Early Bird Registration & Camera Ready submission",
-      date: "16 - 25 December, 2026",
+      date: "16 - 31 December, 2026",
       month: "DEC",
-      day: "16–25",
+      day: "16–31",
       year: "2026",
       icon: <FaUserCheck />,
       accent: "#0d9488",
-      start: new Date("2026-12-16"),
-      end: new Date("2026-12-25"),
+      start: new Date("2026-12-16T00:00:00"),
+      end: new Date("2026-12-31T23:59:59"),
     },
     {
       phase: "Phase 05",
-      title: "Late Registration & Camera Ready Submission",
-      date: "26 - 31 December, 2026",
-      month: "DEC",
-      day: "26–31",
-      year: "2026",
+      title: "Late Registration",
+      date: "01 - 05 January, 2027",
+      month: "JAN",
+      day: "01–05",
+      year: "2027",
       icon: <FaBell />,
       accent: "#7c3aed",
-      start: new Date("2026-12-26"),
-      end: new Date("2026-12-31"),
+      start: new Date("2027-01-01T00:00:00"),
+      end: new Date("2027-01-05T23:59:59"),
     },
     {
       phase: "Phase 06",
@@ -351,7 +351,7 @@ const Home = () => {
             <span className="marquee-reg-badge">NEW</span>
             <span className="marquee-reg-text">
               {isRegOpen
-                ? "Author Registration is Now Open (Started 16-12-2026) — Register Now →"
+                ? "Author Registration & Camera-Ready Submission Open (Extended till 31-12-2026) • Late Registration: 01 - 05 Jan, 2027 — Register Now →"
                 : "Author Registration will open on 16-12-2026 (Begins 16th Dec 2026) — Click for Details →"}
             </span>
           </Link>
@@ -1084,8 +1084,8 @@ const Home = () => {
                   <tr>
                     <th>Category</th>
                     <th>Delegate Type</th>
-                    <th>Early Bird<br/><span className="fee-th-date">(16 Dec - 25 Dec 2026)</span></th>
-                    <th>Late <br/><span className="fee-th-date">(25 Dec - 31 Dec, 2026)</span></th>
+                    <th>Early Bird<br/><span className="fee-th-date">(16 Dec - 31 Dec, 2026)</span></th>
+                    <th>Late <br/><span className="fee-th-date">(01 Jan - 05 Jan, 2027)</span></th>
                   </tr>
                 </thead>
                 <tbody>

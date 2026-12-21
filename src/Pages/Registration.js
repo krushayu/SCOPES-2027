@@ -13,9 +13,9 @@ const guidelines = [
   <>The camera-ready version must be in PDF format compiled from IEEE PDF eXpress™: <a href="https://ieee-pdf-express.org/" target="_blank" rel="noopener noreferrer">Click here for IEEE PDF eXpress™</a></>,
   <>Use conference ID <strong>71015</strong> when logging into PDF eXpress. After passing the paper, click on <strong>Approve</strong> option.</>,
   <>Manuscript must be <strong>4 to 6 pages</strong> in IEEE format with similarity index limited to <strong>20%</strong> (single source similarity must be less than 5%).</>,
-  <>Upload camera-ready paper in both <strong>.pdf</strong> and <strong>.doc</strong> formats on the CMT portal by <strong>10th December 2026</strong>.</>,
+  <>Upload camera-ready paper in both <strong>.pdf</strong> and <strong>.doc</strong> formats on the CMT portal by <strong>31st December 2026</strong>.</>,
   <>All authors must individually transfer the electronic copyright to IEEE through CMT while submitting the camera-ready paper.</>,
-  <>Complete all fields in the registration form and payment details by <strong>10th December 2026</strong>.</>,
+  <>Complete all fields in the registration form and payment details by <strong>31st December 2026</strong> (Early Bird) or <strong>5th January 2027</strong> (Late Registration).</>,
 ];
 
 const importantDates = [
@@ -64,24 +64,24 @@ const importantDates = [
   {
     phase: 'Phase 04',
     event: 'Early Bird Registration & Camera Ready Submission',
-    date: 'December 16th - 25th, 2026',
+    date: 'December 16th - 31st, 2026',
     month: 'DEC',
-    day: '16 - 25',
+    day: '16–31',
     year: '2026',
-    start: new Date('2026-12-16'),
-    end: new Date('2026-12-25'),
+    start: new Date('2026-12-16T00:00:00'),
+    end: new Date('2026-12-31T23:59:59'),
     icon: <FaUserCheck />,
     accent: '#0d9488',
   },
   {
     phase: 'Phase 05',
-    event: 'Late Registration & Camera Ready Submission',
-    date: 'December 26th - 31st, 2026',
-    month: 'DEC',
-    day: '26-31',
-    year: '2026',
-    start: new Date('2026-12-26'),
-    end: new Date('2026-12-31'),
+    event: 'Late Registration',
+    date: 'January 1st - 5th, 2027',
+    month: 'JAN',
+    day: '01–05',
+    year: '2027',
+    start: new Date('2027-01-01T00:00:00'),
+    end: new Date('2027-01-05T23:59:59'),
     icon: <FaBell />,
     accent: '#7c3aed',
   },
@@ -522,8 +522,8 @@ const Registration = () => {
                     <tr>
                       <th>Category</th>
                       <th>Delegate Type</th>
-                      <th>Early Bird<br/><span className="reg-th-date">(Before 25 Dec 2026)</span></th>
-                      <th>Late<br/><span className="reg-th-date">(25 Dec - 31 Dec, 2026)</span></th>
+                      <th>Early Bird<br/><span className="reg-th-date">(16 Dec - 31 Dec, 2026)</span></th>
+                      <th>Late<br/><span className="reg-th-date">(01 Jan - 05 Jan, 2027)</span></th>
                     </tr>
                   </thead>
                   <tbody>

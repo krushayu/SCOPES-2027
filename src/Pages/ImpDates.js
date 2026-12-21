@@ -32,16 +32,16 @@ const ImpDates = () => {
     },
     {
       event: 'Early Bird Registration & Camera Ready Submission',
-      date: 'December 16th - 25th, 2026',
-      desc: 'Start date for registration and camera-ready paper submission.',
-      start: new Date('2026-12-16'), end: new Date('2026-12-25'),
+      date: 'December 16th - 31st, 2026',
+      desc: 'Early bird registration and extended deadline for camera-ready paper submission.',
+      start: new Date('2026-12-16T00:00:00'), end: new Date('2026-12-31T23:59:59'),
       icon: <FaUserCheck />,
     },
     {
-      event: 'Late Registration & Camera Ready Submission',
-      date: 'December 26th - 31st, 2026',
-      desc: 'Last date for late registration and camera-ready paper submission.',
-      start: new Date('2026-12-26'), end: new Date('2026-12-31'),
+      event: 'Late Registration',
+      date: 'January 1st - 5th, 2027',
+      desc: 'Final window for late registration.',
+      start: new Date('2027-01-01T00:00:00'), end: new Date('2027-01-05T23:59:59'),
       icon: <FaBell />,
     },
     {
