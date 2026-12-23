@@ -357,7 +357,7 @@ const Home = () => {
           </Link>
           <span className="marquee-sep">&nbsp;&nbsp;||&nbsp;&nbsp;</span>
           <span className="marquee-info-span">
-            Conference Record Number: 71015 &nbsp;&nbsp;||&nbsp;&nbsp; Accepted
+            Conference Record Number: 71015X &nbsp;&nbsp;||&nbsp;&nbsp; Accepted
             papers will be submitted for inclusion into IEEE Xplore subject to
             meeting IEEE Xplore's scope and quality requirements
           </span>

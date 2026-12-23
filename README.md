@@ -17,7 +17,7 @@
 | Venue | Centurion University of Technology and Management, Paralakhemundi, Odisha |
 | Format | Hybrid (Online + Offline) |
 | Technical Co-Sponsor | IEEE Bhubaneswar Section & Computer Society Chapter (CH11163) |
-| Conference Record No. | 71015 |
+| Conference Record No. | 71015X |
 | Contact | scopes2027@cutm.ac.in |
 
 ---
